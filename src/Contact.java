@@ -33,4 +33,32 @@ public class Contact {
     public void setPhone(String phone) {
         this.phone = phone;
     }
+
+    public static String validateName(String name) {
+        if (name.isBlank() || !name.matches("[\\p{L} ]+")) {
+            return "Ogiltigt namn! Använd endast bokstäver.";
+        }
+        return null;
+    }
+
+    public static String validateEmail(String email) {
+        if (email.isBlank() || !email.contains("@") || !email.contains(".")) {
+            return "Ogiltig e-postadress!";
+        }
+        return null;
+    }
+
+    public static String validatePhone(String phone) {
+        if (!phone.matches("\\+?[0-9][0-9 -]*")) {
+            return "Ogiltigt telefonnummer!";
+        }
+
+        String digits = phone.replaceAll("[^0-9]", "");
+
+        if (digits.length() < 7) {
+            return "Telefonnumret måste innehålla minst 7 siffror.";
+        }
+
+        return null;
+    }
 }
